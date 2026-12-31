@@ -4,9 +4,9 @@ Use phones as remotes for your game, over your local network. Players scan a
 QR code and tap to join. There is no app to install.
 
 ```rust,no_run
-use remote_control::{Config, Remote, host};
+use remote_control::{Config, Remote};
 
-let mut host = host(Config {
+let mut host = remote_control::host(Config {
     app_name: "my-game".into(),
     html: "<h1>Tilt me</h1>".into(),
     js: r#"
@@ -30,7 +30,7 @@ loop {
         }
     }
     // update and draw your game
-    # std::thread::sleep(std::time::Duration::from_millis(16));
+    std::thread::sleep(std::time::Duration::from_millis(16));
 }
 # Ok::<(), remote_control::Error>(())
 ```
