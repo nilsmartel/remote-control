@@ -16,7 +16,7 @@ let mut host = host(Config {
     ..Default::default()
 })?;
 
-println!("{}", host.qr().to_terminal());
+println!("{}", host.qr().to_string());
 
 loop {
     // Once per frame: handle everything that has arrived.
