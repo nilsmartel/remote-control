@@ -114,3 +114,39 @@ pub enum Error {
     #[error("could not start the server thread: {0}")]
     Thread(io::Error),
 }
+
+/// Not part of the public API. Used by this crate's tests.
+#[doc(hidden)]
+pub mod __testing {
+    use std::path::PathBuf;
+    use std::time::Duration;
+
+    use crate::{Config, Error, Host};
+
+    /// Internal settings that tests can shorten.
+    pub struct Options {
+        /// Replaces the user's config folder.
+        pub storage: PathBuf,
+        /// How often the server pings.
+        pub ping_interval: Duration,
+        /// Silence after which a phone counts as disconnected.
+        pub liveness_timeout: Duration,
+        /// How long a new socket may take to send hello.
+        pub hello_timeout: Duration,
+    }
+
+    /// Like [`crate::host`], with internal settings.
+    pub fn host(config: Config, options: Options) -> Result<Host, Error> {
+        crate::host::start(
+            config,
+            crate::host::Internal {
+                storage: Some(options.storage),
+                timings: crate::server::Timings {
+                    ping_interval: options.ping_interval,
+                    liveness_timeout: options.liveness_timeout,
+                    hello_timeout: options.hello_timeout,
+                },
+            },
+        )
+    }
+}
