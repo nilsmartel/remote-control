@@ -6,6 +6,7 @@ rust-version = "1.88"
 description = "Use phones as remotes for your game, over the local network, with no app to install."
 readme = "README.md"
 license = "MIT OR Apache-2.0"
+repository = "https://github.com/nilsmartel/remote-control"
 keywords = ["gamedev", "controller", "remote", "phone", "websocket"]
 categories = ["game-development"]
 
